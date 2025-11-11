@@ -1,8 +1,8 @@
 Diese Seite beschreibt die technischen Details eines Raumluft-Steuerung-Systems für ein Mikroappartment. Es steuert 3 Lüfter-Motoren: "Frischluft", "Abluft Bad" und "Abluft Küche". Ein Feuchte-Sensor im Bad wird dabei berücksichtigt. Die Steuerung kann über Home-Assistant erfolgen. Die Logik läuft aber auf einem Raspberry Pi Zero. Das System (Name <b>vent</b>) ist über MQTT steuerbar und überwachbar. Ein kleines Display mit 4 Tasten ist im Mikro-Appartment angebracht zur alltäglichen Bedienung. 
 
-__TOC__
 
-== Komponenten ==
+
+# Komponenten
 
 * 3x Ventilatormotoren für DN110 Lüftungsrohre
 * 2x [[https://www.kemo-electronic.de/de/Wandler-Regler/Regler/Module/M240-Leistungsregler-230-V-AC-10-A-Multifunktion.php | "Kemo M240"]] Motorcontroller 
@@ -33,7 +33,27 @@ __TOC__
 ** Programmierbar Tagvolumen Nachtvolumen
 ** Partymodus 100% Bad, 100% Küche, 100% Zuluft
 
-== Boot ==
+# Boot
+
+#
+# trio-vent
+#
+
+<code>
+[Unit]
+Description=trio-vent 3 Motor Controller
+After=network-online.target
+
+[Service]
+SyslogIdentifier=trio-vent
+ExecStart=python /root/trio-vent.py
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+</code>
+
 
 === piz2w ===
 
