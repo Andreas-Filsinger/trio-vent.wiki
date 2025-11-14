@@ -24,7 +24,7 @@ An "SW" liegen ca. 60 Volt an, so eine Art Messspannung die ohne weiteres ein LE
 Der Shelly 1 wünscht sich exklusiv einen Schalter zwischen "L" und "SW". Verbaut man den Shelly in der Dose des Schalters ist dies kein Problem, im Bereich des Verbrauchers (Deckenlicht z.B.) ist die Plazierung des Shelly nicht ohne ein Relais möglich. Dieses zusätzliche Bauteil kann auch beim Verbraucher eingebaut werden (z.B. Wandlüfter) und liefert für den Shelly das richtige Potential.
 Die Spule des Relais verbindet man mit N und dem geschalteten L also parallel zum Verbraucher, der Schließkontakt wird zwischen "L" und "SW" des Shelly angeschlossen.
 
-![wiki/Shelly-1-Input(0)-is-on.png]
+[[/wiki/Shelly-1-Input(0)-is-on.png]]
 
 
 == Fähigkeiten ==
