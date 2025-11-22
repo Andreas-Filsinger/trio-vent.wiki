@@ -123,10 +123,6 @@ https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry
 
 == Feuchtigkeit ==
 
-* Ich schaffe es nicht den Sensor im Home-Assistant anzuzeigen
-* Im Home Assistant eigenen MQTT Broker ist der Wert drin, aber ich kann den Wert einfach hinzufügen
-* Scheiß Home Assistant 
-
  # Topic
  shellyhtg3-543204567354/status/humidity:0
   
@@ -143,8 +139,11 @@ https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry
  echo none | sudo tee /sys/class/leds/ACT/trigger
  echo 0 | sudo tee /sys/class/leds/ACT/brightness
 
-== pwm.py ==
+## pwm.py 
 
+<code>
+ # (geht nur unter Bookworm)
+ #
  # apt install pigpio python3-paho-mqtt python3-json5
 
  #
@@ -184,6 +183,7 @@ https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry
   print("set motor to ", percent, " %")
   pi.hardware_PWM(PWM_GPIO, PWM_FREQUENCY, percent * 10000)
   time.sleep(15)
+</code>
 
 == Diagnose ==
 
