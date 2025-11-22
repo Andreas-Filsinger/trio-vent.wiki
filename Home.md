@@ -28,21 +28,26 @@ Die Spule des Relais verbindet man mit N und dem geschalteten L also parallel zu
 
 
 
-== Fähigkeiten ==
+# Fähigkeiten
 
 * frei programmierbare Drehzahlregelung von Lüfter "Bad" und "Zuluft", "Küche" ist immer 100%
 * Bad Lüfter
 ** Anlaufverzögerung: Zeit einstellbar
-** Abschaltverzögerung: Zeit einstellbar
-** Aufenthaltdauer Bad messbar (Betriebsdauer des Lichts), somit Abhängig davon "Abschaltverzögerung" einstellbar
-** Selbsttätiges Einschalten der Lüftung bei hoher Luftfeuchte
-** Selbsttätiges Einschalten zeitgesteuert mit Messung der bisherigen Laufzeit, somit 3 Min. / Tag sichergestellt
-* Küche Lüfter
-** Timeout Einstellbar z.B. nach 35 Min
+** Abschaltverzögerung: Zeit einstellbar (3 Zeitdauern, normal, länger, lang)
+** Aufenthaltsdauer im Bad messbar (über Betriebsdauer des Lichts), somit Abhängig davon "Abschaltverzögerung" einstellbar
+** Selbsttätiges Einschalten der Lüftung bei "hoher Luftfeuchte"
+** Selbsttätiges Einschalten zeitgesteuert mit Messung der bisherigen 24h-Laufzeit, somit 3 Min. / Tag Zwangslüftung sichergestellt
 * Zuluft
 ** Stärke Regelbar 0% .. 100%
-** Programmierbar Tagvolumen Nachtvolumen
 ** Partymodus 100% Bad, 100% Küche, 100% Zuluft
+
+noch nicht programmiert:
+
+* Zuluft
+** Programmierbar Tagvolumen Nachtvolumen
+* Küche Lüfter
+** Timeout Einstellbar z.B. nach 35 Min
+
 
 # Boot
 
@@ -66,11 +71,13 @@ WantedBy=multi-user.target
 </code>
 
 
-=== piz2w ===
+## piz2w
 
+<code>
  # /boot/firmware/config.txt
  
  dtoverlay=pwm-2chan
+</code>
 
 === pi5x00 ===
 
