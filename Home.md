@@ -49,7 +49,12 @@ noch nicht programmiert:
 ** Timeout Einstellbar z.B. nach 35 Min
 
 
-# Boot
+# Setup
+
+## Raspberry Pi Zero 2W
+
+ apt install python3-paho-mqtt python3-json5 rgpiod
+ (im Moment: lieber Bookworm verwenden, ev. geht Hardware PWM nicht, da ich pigpiod nicht installieren kann)
 
 <code>
 #
@@ -79,6 +84,8 @@ WantedBy=multi-user.target
  dtoverlay=pwm-2chan
 </code>
 
+
+
 === pi5x00 ===
 
 https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry_Pi
@@ -86,7 +93,7 @@ https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry
 == Raspberry Pi 5 ==
 === Setup ===
 
- apt install python3-paho-mqtt python3-json5
+ apt install python3-paho-mqtt python3-json5 rgpiod
 
 === Display ===
 
