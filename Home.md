@@ -1,6 +1,4 @@
-Diese Seite beschreibt die technischen Details eines Raumluft-Steuerung-Systems für ein Mikroappartment. Es steuert 3 Lüfter-Motoren: "Frischluft", "Abluft Bad" und "Abluft Küche". Ein Feuchte-Sensor im Bad wird dabei berücksichtigt. Die Steuerung kann über Home-Assistant erfolgen. Die Logik läuft aber auf einem Raspberry Pi Zero. Das System (Name <b>vent</b>) ist über MQTT steuerbar und überwachbar. Ein kleines Display mit 4 Tasten ist im Mikro-Appartment angebracht zur alltäglichen Bedienung. 
-
-
+Diese Seite beschreibt die technischen Details eines Raumluft-Steuerung-Systems für ein Mikroapartment. Es steuert 3 Lüfter-Motoren: "Frischluft", "Abluft Bad" und "Abluft Küche". Ein Feuchte-Sensor im Bad wird dabei berücksichtigt. Die Steuerung/Überwachung kann auch über Home-Assistant erfolgen. Die Logik läuft aber unabhängig auf einem Raspberry Pi Zero 2W. Das GUI läuft auf einem Raspberry Pi 5 mit einem Display Hat 2.7" von Waveshare mit 4 Tasten. Das System (Name <b>trio-vent</b>) ist über MQTT steuerbar und überwachbar. Auf einem Raspberry Pi 400 läuft bei mir Home-Assistant, das ist aber für den Betrieb nicht nötig.
 
 # Komponenten
 
@@ -53,6 +51,32 @@ noch nicht programmiert:
 
 ## Raspberry Pi Zero 2W
 
+* Boot Parameter anpassen
+<code>
+ # /boot/firmware/config.txt
+ # 
+ dtoverlay=pwm-2chan
+</code>
+
+* Systemd Unit anlegen
+<code>
+ #
+ # trio-vent
+ #
+ [Unit]
+ Description=trio-vent 3 Motor Controller
+ After=network-online.target
+ 
+ [Service]
+ SyslogIdentifier=trio-vent
+ ExecStart=python /root/trio-vent.py
+ Restart=on-failure
+ RestartSec=5s
+ 
+ [Install]
+ WantedBy=multi-user.target
+</code>
+
 ### trixie
 
 <code> 
@@ -71,73 +95,27 @@ noch nicht programmiert:
  apt install python3-paho-mqtt python3-json5 
 </code>
 
-<code>
-#
-# trio-vent
-#
+## Raspberry Pi 5
 
-[Unit]
-Description=trio-vent 3 Motor Controller
-After=network-online.target
-
-[Service]
-SyslogIdentifier=trio-vent
-ExecStart=python /root/trio-vent.py
-Restart=on-failure
-RestartSec=5s
-
-[Install]
-WantedBy=multi-user.target
-</code>
-
-
-## piz2w
-
-<code>
- # /boot/firmware/config.txt
+### Trixie
  
- dtoverlay=pwm-2chan
+* Python Installation
+
+<code>
+apt install python3-paho-mqtt python3-json5 rgpiod
 </code>
 
-
-
-=== pi5x00 ===
+* Display
 
 https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry_Pi
 
-== Raspberry Pi 5 ==
-=== Setup ===
-
- apt install python3-paho-mqtt python3-json5 rgpiod
-
-=== Display ===
-
+<code>
  apt install fonts-noto-core fonts-material*
+</code>
 
- fc-list
+# Shelly "Relative Luftfeuchtigkeit" 
 
- FreeMonoBoldOblique.ttf
-
- #
- # Symbole
- #
-
-== Power ==
-
- mqtt:
- - sensor:
-    device:
-      identifiers:
-      - 01K86H4AGN8GWHVPKFCQS2N3B0
-      name: Power Meter
-    name: null
-    qos: 0.0
-    state_topic: shellypmminig3-84fce638c62c/status/pm1:0
-    unique_id: 01K86H4AGN8GWHVPKFCQS2N3B0_157d838fb92145c4bd638922d560b2f1
-    value_template: ' { { value_json.aenergy.total  } } '
-
-== Feuchtigkeit ==
-
+<code>
  # Topic
  shellyhtg3-543204567354/status/humidity:0
   
@@ -146,23 +124,12 @@ https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry
  
  # für Home Assistant
  value_template: ' { { value_json.rh  } } '
+</code>
 
-== Raspberry Pi Zero 2 W ==
 
-* take over control to the LED
-
- echo none | sudo tee /sys/class/leds/ACT/trigger
- echo 0 | sudo tee /sys/class/leds/ACT/brightness
-
-## pwm.py 
+# KEMO M240
 
 <code>
- # (geht nur unter Bookworm)
- #
- # apt install pigpio python3-paho-mqtt python3-json5
-
- #
- # KEMO M240
  #  PWM Spannung: 3 V bis 24 V
  #  PWM Frequenz: 100 Hz bis 10 kHz
  #
@@ -170,7 +137,11 @@ https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry
  #  PWM0 Pin 18 xor 12, 3,3 V 1 kHz
  #  PWM1 Pin 13 xor 19, 3,3 V 1 kHz
  #
- 
+</code>
+
+# Python-Technologie "PWM"
+
+<code> 
  import pigpio
  import time
  import random
@@ -200,15 +171,18 @@ https://www.waveshare.com/wiki/2.7inch_e-Paper_HAT_Manual#Working_With_Raspberry
   time.sleep(15)
 </code>
 
-== Diagnose ==
+# Diagnose 
 
+<code>
  journalctl -r -u trio-vent
+</code>
 
-== Meilensteine ==
+# Meilensteine
 
- <b>11.11.2025</b> Testbetrieb, nun im github
- <b>10.11.2025</b> Shelly 1 "SW" Problem erkannt und gelöst
- <b>24.10.2025</b> Powermeter als MQTT Value auf einem Dashboard läuft
- <b>10.10.2025</b> MQTT.subscribe auf Shelly Wert "Humidity" läuft
- <b>09.10.2025</b> zeitgleiches PWM0 und PWM1 mit Erfolg getestet
+ <b>23.11.2025</b> GUI fertig, Probleme unter PiZero2W Trixie<br>
+ <b>11.11.2025</b> Testbetrieb, nun im github<br>
+ <b>10.11.2025</b> Shelly 1 "SW" Problem erkannt und gelöst<br>
+ <b>24.10.2025</b> Powermeter als MQTT Value auf einem Dashboard läuft<br>
+ <b>10.10.2025</b> MQTT.subscribe auf Shelly Wert "Humidity" läuft<br>
+ <b>09.10.2025</b> zeitgleiches PWM0 und PWM1 mit Erfolg getestet<br>
 
