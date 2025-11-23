@@ -53,8 +53,23 @@ noch nicht programmiert:
 
 ## Raspberry Pi Zero 2W
 
- apt install python3-paho-mqtt python3-json5 rgpiod
- (im Moment: lieber Bookworm verwenden, ev. geht Hardware PWM nicht, da ich pigpiod nicht installieren kann)
+### trixie
+
+<code> 
+ # PWM
+ apt install pigpio python3-pigpio
+ # MQTT
+ apt install python3-paho-mqtt python3-json5
+</code>
+
+### bookworm (PWM noch nicht getestet!!!)
+
+<code>
+ # PWM (ungetestet)
+ apt install rgpiod
+ # MQTT
+ apt install python3-paho-mqtt python3-json5 
+</code>
 
 <code>
 #
