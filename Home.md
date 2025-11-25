@@ -80,6 +80,8 @@ noch nicht programmiert:
 ### trixie
 
 <code> 
+ # systemd
+ apt install python3-systemd
  # PWM
  apt install pigpio python3-pigpio
  # MQTT
@@ -102,7 +104,7 @@ noch nicht programmiert:
 * Python Installation
 
 <code>
-apt install python3-paho-mqtt python3-json5 rgpiod
+apt install python3-paho-mqtt python3-json5 rgpiod python3-systemd
 </code>
 
 * Display
