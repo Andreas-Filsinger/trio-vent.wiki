@@ -84,6 +84,8 @@ noch nicht programmiert:
  apt install python3-systemd
  # PWM
  apt install pigpio python3-pigpio
+ systemctl enable pigpiod
+ systemctl start pigpiod
  # MQTT
  apt install python3-paho-mqtt python3-json5
 </code>
